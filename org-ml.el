@@ -1679,7 +1679,7 @@ and ILLEGAL types were attempted to be set."
 TYPE is a symbol and POST-BLANK is a positive integer."
     ;; don't set children in the function itself a) so I can check for valid
     ;; types and b) because `org-element-create' will add :parent
-    (let ((node (org-element-create type `(:post-blank ,(or post-blank 0) ,@props))))
+    (let ((node (org-element-create type `(:post-blank ,(or post-blank 0) :pre-blank 0 ,@props))))
       ;; Use this function here so we get child type checks
       (if children (org-ml-set-children children node) node))))
 
